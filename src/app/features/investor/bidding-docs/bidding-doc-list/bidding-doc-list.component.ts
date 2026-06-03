@@ -7,12 +7,6 @@ import { PlanService } from '../../plans/plan.service';
 import { Tender } from '../../../../core/models/tender.model';
 import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 
-const TYPE_LABEL: Record<string, string> = {
-  GOODS: 'Hàng hóa',
-  CONSTRUCTION: 'Xây lắp',
-  NON_CONSULTING: 'PV phi TV',
-  CONSULTING: 'Tư vấn',
-};
 
 @Component({
   selector: 'app-bidding-doc-list',
@@ -39,7 +33,7 @@ const TYPE_LABEL: Record<string, string> = {
                 <span class="font-medium text-gray-900 text-sm">{{ tender.name }}</span>
                 <app-status-badge [status]="tender.status" />
               </div>
-              <p class="text-xs text-gray-400 mt-1">{{ TYPE_LABEL[tender.type] ?? tender.type }}</p>
+              <p class="text-xs text-gray-400 mt-1">{{ typeLabel(tender.type) }}</p>
             </div>
             <button
               (click)="navigate(tender.id)"
@@ -78,5 +72,13 @@ export class BiddingDocListComponent implements OnInit {
 
   navigate(tenderId: string): void {
     this.router.navigate(['/investor/bidding-docs', tenderId]);
+  }
+
+  typeLabel(type: string): string {
+    const map: Record<string, string> = {
+      GOODS: 'Hàng hóa', CONSTRUCTION: 'Xây lắp',
+      NON_CONSULTING: 'PV phi TV', CONSULTING: 'Tư vấn',
+    };
+    return map[type] ?? type;
   }
 }
