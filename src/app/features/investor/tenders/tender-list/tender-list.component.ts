@@ -69,12 +69,6 @@ const STATUS_LABEL: Record<TenderStatus, string> = {
                       <button (click)="confirmDelete(tender)"
                         class="text-red-600 hover:underline text-xs">Xóa</button>
                     }
-                    @for (next of nextStatuses(tender.status); track next) {
-                      <button (click)="changeStatus(tender, next)"
-                        class="text-xs px-2 py-0.5 rounded border border-gray-300 hover:bg-gray-100">
-                        → {{ STATUS_LABEL[next] }}
-                      </button>
-                    }
                   </div>
                 </td>
               </tr>

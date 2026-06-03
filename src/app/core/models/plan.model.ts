@@ -1,4 +1,4 @@
-export type PlanStatus = 'DRAFT' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+export type PlanStatus = 'DRAFT' | 'PUBLISHED';
 
 export interface Plan {
   id: string;

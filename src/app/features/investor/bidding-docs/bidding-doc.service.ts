@@ -18,6 +18,13 @@ export class BiddingDocService {
   private readonly base = 'http://localhost:8080';
 
   docs = signal<BiddingDoc[]>([]);
+  allDocs = signal<BiddingDoc[]>([]);
+
+  getAll(): Observable<BiddingDoc[]> {
+    return this.api.get<BiddingDoc[]>('/api/investor/bidding-docs').pipe(
+      tap(docs => this.allDocs.set(docs))
+    );
+  }
 
   getByTender(tenderId: string): Observable<BiddingDoc[]> {
     return this.api.get<BiddingDoc[]>(`/api/investor/bidding-docs/tenders/${tenderId}`).pipe(
@@ -37,7 +44,15 @@ export class BiddingDocService {
 
   update(id: string, dto: UpdateBiddingDocRequest): Observable<BiddingDoc> {
     return this.api.put<BiddingDoc>(`/api/investor/bidding-docs/${id}`, dto).pipe(
-      tap(updated => this.docs.update(list => list.map(d => d.id === id ? updated : d)))
+      tap(updated => {
+        if (updated.id === id) {
+          // DRAFT: cập nhật trực tiếp
+          this.docs.update(list => list.map(d => d.id === id ? updated : d));
+        } else {
+          // ACTIVE: BE tạo DRAFT mới, thêm vào list
+          this.docs.update(list => [updated, ...list]);
+        }
+      })
     );
   }
 

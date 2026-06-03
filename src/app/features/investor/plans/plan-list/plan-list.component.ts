@@ -1,21 +1,19 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { PlanService } from '../plan.service';
 import { Plan, PlanStatus } from '../../../../core/models/plan.model';
 import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
 
 const STATUS_TRANSITIONS: Record<PlanStatus, PlanStatus[]> = {
-  DRAFT: ['IN_PROGRESS', 'CANCELLED'],
-  IN_PROGRESS: ['COMPLETED', 'CANCELLED'],
-  COMPLETED: [],
-  CANCELLED: [],
+  DRAFT: ['PUBLISHED'],
+  PUBLISHED: [],
 };
 
 @Component({
   selector: 'app-plan-list',
   standalone: true,
-  imports: [RouterLink, CurrencyPipe, DatePipe, StatusBadgeComponent],
+  imports: [RouterLink, CurrencyPipe, StatusBadgeComponent],
   template: `
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-xl font-semibold text-gray-900">Kế hoạch lựa chọn nhà thầu</h1>
@@ -88,7 +86,7 @@ export class PlanListComponent implements OnInit {
 
   statusLabel(s: PlanStatus): string {
     const map: Record<PlanStatus, string> = {
-      DRAFT: 'Bản nháp', IN_PROGRESS: 'Thực hiện', COMPLETED: 'Hoàn thành', CANCELLED: 'Hủy',
+      DRAFT: 'Bản nháp', PUBLISHED: 'Đăng tải'
     };
     return map[s];
   }

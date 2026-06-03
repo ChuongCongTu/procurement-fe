@@ -11,6 +11,8 @@ export interface BiddingDocFile {
 export interface BiddingDoc {
   id: string;
   tenderId: string;
+  tenderCode: string;
+  tenderName: string;
   version: string;
   status: BiddingDocStatus;
   description: string | null;
@@ -22,14 +24,12 @@ export interface BiddingDoc {
 }
 
 export interface CreateBiddingDocRequest {
-  version: string;
   description?: string;
   technicalRequirements?: string;
   evaluationCriteria?: string;
 }
 
 export interface UpdateBiddingDocRequest {
-  version?: string;
   description?: string;
   technicalRequirements?: string;
   evaluationCriteria?: string;

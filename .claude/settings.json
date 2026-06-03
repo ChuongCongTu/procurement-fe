@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node_modules/.bin/postcss src/styles.css -o /tmp/test-out.css --config postcss.config.js)"
+    ]
+  }
+}
