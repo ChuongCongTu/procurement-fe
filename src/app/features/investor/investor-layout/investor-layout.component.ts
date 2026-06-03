@@ -18,6 +18,10 @@ import { AuthService } from '../../../core/services/auth.service';
              class="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100">
             Kế hoạch LCNT
           </a>
+          <a routerLink="/investor/bidding-docs" routerLinkActive="bg-blue-50 text-blue-700"
+             class="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100">
+            HSMT
+          </a>
         </nav>
         <div class="px-3 py-4 border-t border-gray-200">
           <button (click)="auth.logout()"

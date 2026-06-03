@@ -31,6 +31,14 @@ export const INVESTOR_ROUTES: Routes = [
         path: 'tenders/:id/edit',
         loadComponent: () => import('./tenders/tender-form/tender-form.component').then(m => m.TenderFormComponent),
       },
+      {
+        path: 'bidding-docs',
+        loadComponent: () => import('./bidding-docs/bidding-doc-list/bidding-doc-list.component').then(m => m.BiddingDocListComponent),
+      },
+      {
+        path: 'bidding-docs/:tenderId',
+        loadComponent: () => import('./bidding-docs/bidding-doc-detail/bidding-doc-detail.component').then(m => m.BiddingDocDetailComponent),
+      },
     ],
   },
 ];
